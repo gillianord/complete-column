@@ -145,8 +145,8 @@ def gap_label(gap, lang: str = "en") -> str:
     if gap.aligned:
         return text["aligned"] if gap.overlapping else text["consecutive"]
     if gap.size < 0:
-        return f"{text['overlap']} {-gap.size:.2f} m"
-    return f"{gap.size:.2f} m"
+        return f"{text['overlap']} {-gap.size:.1f} m"
+    return f"{gap.size:.1f} m"
 
 
 def _draw_side_lobe_zone(ax, layout: MooringLayout, x_max: float, lang: str) -> bool:
@@ -450,12 +450,12 @@ def draw_mooring_schematic(
             )
         )
 
-    amplitude = 0.005 * (y_bottom - y_top)
-    x = np.linspace(x_min, x_max, 400)
-    ax.plot(x, surface + amplitude * np.sin(2 * np.pi * x / 40.0),
-            color="navy", linewidth=1.5, zorder=4)
+    ax.plot(
+        [x_min, x_max], [surface, surface],
+        color="navy", linewidth=1.5, zorder=4,
+    )
     ax.text(
-        x_max - 4, surface - 2 * amplitude, text["surface"],
+        x_max - 4, surface, text["surface"],
         ha="right", va="bottom", fontsize=7, color="navy", zorder=5,
     )
 
